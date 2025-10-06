@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoirVogue | Fashion Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212;
+            color: #f5f5f5;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .text-glow:hover {
+            text-shadow: 0 0 8px rgba(245, 245, 245, 0.7);
+        }
+        
+        .bg-glass {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: rgba(245, 245, 245, 0.5);
+            pointer-events: none;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(200, 0, 0, 0.5);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        .cursor-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+            transform: translate(-50%, -50%);
+            opacity: 0.8;
+            filter: blur(1px);
+        }
+
+        @keyframes typewriter {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typewriter 1.5s steps(40) 0.5s 1 normal both;
+        }
+.hover-target:hover ~ .cursor-follower {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(245, 245, 245, 0.1);
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .collection-item {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .collection-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #f5f5f5;
+            transition: width 0.3s ease;
+        }
+        
+        .menu-link:hover::after {
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Custom Cursor -->
+        <div class="custom-cursor"></div>
+        <div class="cursor-follower"></div>
+        <div class="cursor-sparkles"></div>
+<!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-glass py-6 px-8 flex justify-between items-center">
+        <div class="text-2xl font-bold hover:text-red-400 transition-colors duration-300">
+            <span class="text-white">Kate</span><span class="text-red-400">Winslet</span>
+        </div>
+<div class="hidden md:flex space-x-8">
+        <a href="#home" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Home</a>
+        <a href="#about" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">About</a>
+        <a href="#services" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Services</a>
+        <a href="#experience" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Experience</a>
+        <a href="#portfolio" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Portfolio</a>
+        <a href="#pricing" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Pricing</a>
+        <a href="#team" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Team</a>
+        <a href="#blog" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Blog</a>
+        <a href="#contact" class="menu-link relative text-white hover:text-red-400 transition-colors duration-300">Contact</a>
+</div>
+        
+        <div class="md:hidden">
+            <i data-feather="menu" class="text-white hover:text-gold-500 cursor-pointer"></i>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex" style="background: linear-gradient(90deg, #1a0000 0%, #1a0000 50%, transparent 50%)">
+        <div class="w-full md:w-1/2 flex items-center justify-center p-12">
+            <div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 text-white typewriter">I'm Kate Winslet</h1>
+                <h2 class="text-2xl md:text-3xl mb-6 text-gray-300">Fashion Designer | Creative Visionary</h2>
+                <p class="text-xl mb-10 text-gray-400">"Designing elegance for every era."</p>
+                <div class="flex space-x-4">
+                    <button class="px-8 py-3 bg-red-900 text-white hover:bg-red-800 transition-all duration-300 relative overflow-hidden group">
+                        <span class="relative z-10">Hire Me</span>
+                        <span class="absolute inset-0 bg-red-700 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+                    </button>
+                    <button class="px-8 py-3 bg-transparent border-2 border-red-700 text-red-400 hover:bg-red-700 hover:text-white transition-all duration-300">
+                        Contact Me
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="hidden md:block w-1/2 relative">
+            <img src="http://static.photos/people/800x1200/8" alt="Kate Winslet" class="w-full h-full object-cover absolute inset-0 z-10">
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-red-900 z-20 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-red-900 opacity-20 z-0"></div>
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2IiBoZWlnaHQ9IjYiPgo8cmVjdCB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMDAwIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDBMNiA2IiBzdHJva2U9IiMxMDAiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8cGF0aCBkPSJNNiAwTDAgNiIgc3Ryb2tlPSIjMTAwIiBzdHJva2Utd2lkdGg9IjEiPjwvcGF0aD4KPC9zdmc+')] z-0 opacity-10"></div>
+        </div>
+    </section>
+<!-- About Section -->
+    <section id="about" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6">The <span class="text-gold-500">Vision</span></h2>
+                    <p class="text-gray-300 mb-6">Founded in 2015, NoirVogue emerged from a desire to blend dark romanticism with contemporary fashion. Our designs challenge conventional beauty standards while maintaining wearability.</p>
+                    <p class="text-gray-300 mb-8">Each piece tells a story - of rebellion, of elegance, of the spaces in between. We draw inspiration from architecture, gothic literature, and the raw energy of urban landscapes.</p>
+                    <button class="px-6 py-2 border border-white text-white hover:bg-white hover:text-black transition-colors duration-300">
+                        Read Full Story
+                    </button>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="w-full h-96 bg-gray-800 relative overflow-hidden">
+                        <img src="http://static.photos/people/800x600/1" alt="Designer Portrait" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                            <i data-feather="plus" class="text-white w-16 h-16"></i>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 border-2 border-gold-500 z-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center">Our <span class="text-gold-500">Collections</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Collection Item 1 -->
+                <div class="collection-item bg-gray-800 overflow-hidden hover-target">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="http://static.photos/fashion/800x600/2" alt="Midnight Reverie Collection" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-2xl font-bold text-white">Midnight Reverie</h3>
+                            <p class="text-gray-300">SS 2023</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">A dreamscape of flowing silks and structured leather, where softness meets strength.</p>
+                        <button class="text-gold-500 hover:text-gold-300 flex items-center">
+                            View Collection <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Collection Item 2 -->
+                <div class="collection-item bg-gray-800 overflow-hidden hover-target">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="http://static.photos/fashion/800x600/3" alt="Nocturnal Elegance Collection" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-2xl font-bold text-white">Nocturnal Elegance</h3>
+                            <p class="text-gray-300">FW 2022</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Evening wear reimagined with unexpected textures and dramatic silhouettes.</p>
+                        <button class="text-gold-500 hover:text-gold-300 flex items-center">
+                            View Collection <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Collection Item 3 -->
+                <div class="collection-item bg-gray-800 overflow-hidden hover-target">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="http://static.photos/fashion/800x600/4" alt="Urban Decay Collection" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-2xl font-bold text-white">Urban Decay</h3>
+                            <p class="text-gray-300">SS 2022</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">Streetwear meets haute couture in this gritty yet refined collection.</p>
+                        <button class="text-gold-500 hover:text-gold-300 flex items-center">
+                            View Collection <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <button class="px-8 py-3 border-2 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-black transition-all duration-300">
+                    View All Collections
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section id="lookbook" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 text-center">The <span class="text-gold-500">Lookbook</span></h2>
+            <p class="text-xl text-center text-gray-300 mb-16 max-w-3xl mx-auto">Explore our curated selection of styled looks from recent collections. Click to view details and styling notes.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Look 1 -->
+                <div class="relative h-96 overflow-hidden group hover-target">
+                    <img src="http://static.photos/fashion/800x1200/5" alt="Look 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-center p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">Midnight Serenade</h3>
+                            <p class="text-gray-300 mb-4">From the Midnight Reverie Collection</p>
+                            <button class="text-white border border-white px-4 py-1 hover:bg-white hover:text-black transition-colors duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Look 2 -->
+                <div class="relative h-96 overflow-hidden group hover-target">
+                    <img src="http://static.photos/fashion/800x1200/6" alt="Look 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-center p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">Gilded Shadows</h3>
+                            <p class="text-gray-300 mb-4">From the Nocturnal Elegance Collection</p>
+                            <button class="text-white border border-white px-4 py-1 hover:bg-white hover:text-black transition-colors duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Look 3 -->
+                <div class="relative h-96 overflow-hidden group hover-target">
+                    <img src="http://static.photos/fashion/800x1200/7" alt="Look 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="text-center p-6">
+                            <h3 class="text-2xl font-bold text-white mb-2">Concrete Bloom</h3>
+                            <p class="text-gray-300 mb-4">From the Urban Decay Collection</p>
+                            <button class="text-white border border-white px-4 py-1 hover:bg-white hover:text-black transition-colors duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6">Get In <span class="text-gold-500">Touch</span></h2>
+                    <p class="text-gray-300 mb-8">For press inquiries, wholesale information, or custom design requests, please reach out using the form or contact details below.</p>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4">Studio Address</h3>
+                        <p class="text-gray-300">123 Fashion Avenue<br>New York, NY 10001</p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4">Contact Info</h3>
+                        <p class="text-gray-300">info@noirvogue.com<br>+1 (555) 123-4567</p>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">
+                            <i data-feather="linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-300 mb-2">Name</label>
+                            <input type="text" id="name" class="w-full bg-gray-800 border-b border-gray-600 py-2 px-3 text-white focus:border-gold-500 focus:outline-none transition-colors duration-300">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full bg-gray-800 border-b border-gray-600 py-2 px-3 text-white focus:border-gold-500 focus:outline-none transition-colors duration-300">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full bg-gray-800 border-b border-gray-600 py-2 px-3 text-white focus:border-gold-500 focus:outline-none transition-colors duration-300">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-300 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full bg-gray-800 border-b border-gray-600 py-2 px-3 text-white focus:border-gold-500 focus:outline-none transition-colors duration-300"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="px-8 py-3 bg-gold-500 text-black hover:bg-gold-600 transition-colors duration-300 w-full">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold mb-6 md:mb-0">
+                    <span class="text-white">Noir</span><span class="text-gold-500">Vogue</span>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">Privacy Policy</a>
+                    <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">Terms of Service</a>
+                    <a href="#" class="text-gray-300 hover:text-gold-500 transition-colors duration-300">Careers</a>
+                </div>
+                
+                <div class="text-gray-400 text-sm">
+                    &copy; 2023 NoirVogue. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            // Add slight delay to follower for smooth trailing effect
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate elements on scroll
+        gsap.utils.toArray('.collection-item').forEach(item => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 80%",
+                    toggleActions: "play none none none"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+        // Hero text animation
+        gsap.to(".typewriter", {
+            duration: 1.5,
+            text: "I'm Kate Winslet",
+            ease: "none",
+            delay: 0.5
+        });
+        
+        gsap.from("h2, p", {
+            duration: 1,
+            y: 20,
+            opacity: 0,
+            stagger: 0.3,
+            delay: 1.5,
+            ease: "power2.out"
+        });
+        
+        gsap.from("button", {
+            duration: 1,
+            y: 20,
+            opacity: 0,
+            stagger: 0.2,
+            delay: 2,
+            ease: "power2.out"
+        });
+
+        // Image slide-in animation
+        if(window.innerWidth > 768) {
+            gsap.from("#home img", {
+                duration: 1.5,
+                x: 100,
+                opacity: 0,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+        }
+
+        // Sparkle cursor effect
+        document.addEventListener('mousemove', function(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'cursor-sparkle';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            document.body.appendChild(sparkle);
+            
+            // Random size
+            const size = Math.random() * 6 + 4;
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            
+            // Random color
+            const colors = ['#ff0000', '#ff6600', '#ff9999', '#ffcccc'];
+            sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Animate and remove
+            gsap.to(sparkle, {
+                duration: 0.8,
+                opacity: 0,
+                scale: 0,
+                onComplete: () => sparkle.remove()
+            });
+        });
+// Mobile menu toggle
+        document.querySelector('[data-feather="menu"]').addEventListener('click', function() {
+            // Implement mobile menu functionality here
+            alert('Mobile menu would open here in a full implementation');
+        });
+    </script>
+</body>
+</html>
