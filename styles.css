@@ -1,0 +1,36 @@
+body { font-family: 'Montserrat', sans-serif; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+.bg-glass {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.menu-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.menu-link:hover { color: #f87171; }
+.menu-link::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 1px;
+  bottom: -2px; left: 0;
+  background: white;
+  transition: width 0.3s ease;
+}
+.menu-link:hover::after { width: 100%; }
+
+/* Cursor */
+.custom-cursor, .cursor-follower {
+  pointer-events: none;
+  position: fixed; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+}
+.custom-cursor { width: 10px; height: 10px; background: white; mix-blend-mode: difference; }
+.cursor-follower { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.4); transition: transform 0.2s ease; }
+
+/* Animations */
+.animate-fade-up { opacity: 0; transform: translateY(30px); }
+.animate-fade-left { opacity: 0; transform: translateX(-30px); }
